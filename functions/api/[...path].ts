@@ -11,7 +11,7 @@ const menuItems = [
     "description": "Fresh fish marinated in lime juice with red onions, cilantro, and tropical fruits",
     "price": 18,
     "category": "starters",
-    "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=500&h=300&fit=crop"
+    "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=800&h=600&fit=crop&auto=format"
   },
   {
     "id": "2", 

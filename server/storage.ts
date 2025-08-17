@@ -71,7 +71,7 @@ export class MemStorage implements IStorage {
         description: "Fresh catch of the day marinated in citrus, mango, and red onion with a hint of coconut",
         price: "18.00",
         category: "starters",
-        imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800",
+        imageUrl: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=800&h=600&fit=crop&auto=format",
         isSignature: true,
         isAvailable: true
       },
