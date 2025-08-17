@@ -16,6 +16,8 @@ This is a modern web application for Bahía Beach Club, a beachfront restaurant 
 ✓ Created beach party event listings with attendance tracking
 ✓ Implemented contact information and social media integration
 ✓ Fixed all TypeScript compilation errors and LSP diagnostics
+✓ **Configured for Cloudflare Pages deployment with serverless functions**
+✓ **Created production-ready build process and deployment documentation**
 
 ## User Preferences
 
@@ -98,3 +100,30 @@ The application architecture suggests planned integrations for:
 - **Email services** for reservation confirmations and communications
 
 The modular architecture makes it straightforward to add these integrations as the application evolves.
+
+## Cloudflare Deployment Configuration
+
+The application is now fully configured for Cloudflare Pages deployment with:
+
+### Static Site Optimization
+- **Vite Build**: Optimized production build with asset chunking and compression
+- **Security Headers**: CSP, XSS protection, and CORS configuration in `_headers`
+- **SPA Routing**: Client-side routing support with `_redirects` configuration
+- **PWA Features**: Service worker ready, mobile-optimized, installable web app
+
+### Serverless Functions
+- **API Endpoints**: Full REST API implemented as Cloudflare Pages Functions
+- **Data Layer**: In-memory storage with sample Caribbean menu and events data
+- **CORS Support**: Cross-origin requests enabled for frontend-backend communication
+- **Performance**: Edge-deployed functions for global low-latency responses
+
+### Deployment Tools
+- **Wrangler CLI**: Cloudflare's deployment tool configured in `wrangler.toml`
+- **Build Scripts**: Custom build process for Cloudflare Pages optimization
+- **Documentation**: Complete deployment guide in `cloudflare-deployment.md`
+
+### Production Features
+- **CDN Distribution**: Global content delivery via Cloudflare's network
+- **Automatic HTTPS**: SSL certificates and security headers configured
+- **Custom Domains**: Ready for bahiabeachclub.com or custom domain setup
+- **Analytics Ready**: Cloudflare Web Analytics integration prepared
