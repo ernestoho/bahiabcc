@@ -106,7 +106,13 @@ export class MemStorage implements IStorage {
 
     menuData.forEach(item => {
       const id = randomUUID();
-      this.menuItems.set(id, { ...item, id, createdAt: new Date() });
+      this.menuItems.set(id, { 
+        ...item, 
+        id, 
+        createdAt: new Date(),
+        isSignature: item.isSignature ?? false,
+        isAvailable: item.isAvailable ?? true
+      });
     });
 
     // Sample events
@@ -117,8 +123,7 @@ export class MemStorage implements IStorage {
         date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // Next week
         endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000 + 6 * 60 * 60 * 1000), // 6 hours later
         imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800",
-        maxAttendees: 150,
-        currentAttendees: 45
+        maxAttendees: 150
       },
       {
         title: "Acoustic Sessions",
@@ -126,14 +131,20 @@ export class MemStorage implements IStorage {
         date: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000), // In 12 days
         endDate: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000), // 4 hours later
         imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800",
-        maxAttendees: 80,
-        currentAttendees: 23
+        maxAttendees: 80
       }
     ];
 
     eventsData.forEach(event => {
       const id = randomUUID();
-      this.events.set(id, { ...event, id, createdAt: new Date() });
+      this.events.set(id, { 
+        ...event, 
+        id, 
+        currentAttendees: 0, 
+        createdAt: new Date(),
+        endDate: event.endDate || null,
+        maxAttendees: event.maxAttendees || null
+      });
     });
 
     // Sample gallery images
@@ -162,7 +173,13 @@ export class MemStorage implements IStorage {
 
     galleryData.forEach(image => {
       const id = randomUUID();
-      this.galleryImages.set(id, { ...image, id, createdAt: new Date() });
+      this.galleryImages.set(id, { 
+        ...image, 
+        id, 
+        createdAt: new Date(),
+        caption: image.caption || null,
+        category: image.category || null
+      });
     });
   }
 
@@ -197,7 +214,13 @@ export class MemStorage implements IStorage {
 
   async createMenuItem(item: InsertMenuItem): Promise<MenuItem> {
     const id = randomUUID();
-    const menuItem: MenuItem = { ...item, id, createdAt: new Date() };
+    const menuItem: MenuItem = { 
+      ...item, 
+      id, 
+      createdAt: new Date(),
+      isSignature: item.isSignature ?? false,
+      isAvailable: item.isAvailable ?? true
+    };
     this.menuItems.set(id, menuItem);
     return menuItem;
   }
@@ -212,7 +235,14 @@ export class MemStorage implements IStorage {
 
   async createEvent(event: InsertEvent): Promise<Event> {
     const id = randomUUID();
-    const newEvent: Event = { ...event, id, currentAttendees: 0, createdAt: new Date() };
+    const newEvent: Event = { 
+      ...event, 
+      id, 
+      currentAttendees: 0, 
+      createdAt: new Date(),
+      endDate: event.endDate || null,
+      maxAttendees: event.maxAttendees || null
+    };
     this.events.set(id, newEvent);
     return newEvent;
   }
@@ -231,7 +261,8 @@ export class MemStorage implements IStorage {
       ...reservation, 
       id, 
       status: "pending", 
-      createdAt: new Date() 
+      createdAt: new Date(),
+      specialRequests: reservation.specialRequests || null
     };
     this.reservations.set(id, newReservation);
     return newReservation;
@@ -243,7 +274,12 @@ export class MemStorage implements IStorage {
 
   async createEventRsvp(rsvp: InsertEventRsvp): Promise<EventRsvp> {
     const id = randomUUID();
-    const newRsvp: EventRsvp = { ...rsvp, id, createdAt: new Date() };
+    const newRsvp: EventRsvp = { 
+      ...rsvp, 
+      id, 
+      createdAt: new Date(),
+      customerPhone: rsvp.customerPhone || null
+    };
     this.eventRsvps.set(id, newRsvp);
     
     // Update event attendee count
@@ -266,7 +302,13 @@ export class MemStorage implements IStorage {
 
   async createGalleryImage(image: InsertGalleryImage): Promise<GalleryImage> {
     const id = randomUUID();
-    const newImage: GalleryImage = { ...image, id, createdAt: new Date() };
+    const newImage: GalleryImage = { 
+      ...image, 
+      id, 
+      createdAt: new Date(),
+      caption: image.caption || null,
+      category: image.category || null
+    };
     this.galleryImages.set(id, newImage);
     return newImage;
   }
